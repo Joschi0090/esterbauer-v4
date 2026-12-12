@@ -2150,13 +2150,15 @@ function route(){
   app.innerHTML=html.replace(/<img (?![^>]*(?:loading=|fetchpriority=))/g,'<img loading="lazy" decoding="async" ').replace(/<img [^>]*>/g,tag=>{const mm=tag.match(/src="media\/([\w-]+)\.webp"/);if(!mm||!XLK.has(mm[1]))return tag;const k=mm[1],full=/fetchpriority|class="poster"|data-parallax|data-par|data-full/.test(tag);const w=IMW[k],set=[`media/${k}.webp ${w[0]}w`];if(w[1])set.push(`media/${k}-l.webp ${w[1]}w`);set.push(`media/${k}-xl.webp ${w[2]}w`);return tag.replace('<img ',`<img srcset="${set.join(', ')}" sizes="${full?'100vw':'(max-width:760px) 100vw, (max-width:1360px) 50vw, 680px'}" `)});
   $$('img',app).forEach(i=>{const k=(i.getAttribute('src')||'').replace(/^media\/|\.webp$/g,'');const t=STOCK.has(k)?'Stockfoto':RENDER.has(k)?'Visualisierung':'';if(t&&i.parentElement){i.parentElement.classList.add('flag-img');i.parentElement.dataset.flag=t}});
   app.className=key;
+  if(typeof lenis!=='undefined'&&lenis){try{lenis.scrollTo(0,{immediate:true})}catch(e){}}
   window.scrollTo({top:0,left:0,behavior:'instant'});
+  if(typeof rewriteLinks==='function')rewriteLinks(app);
   if(navigated){const h1=app.querySelector('h1');if(h1){h1.tabIndex=-1;h1.focus({preventScroll:true})}}navigated=true;
   $('#mbar').classList.toggle('hide',a==='kontakt');
   $$('#navList a').forEach(x=>x.classList.toggle('active',x.dataset.r===a));
   nav.classList.toggle('solid',['kontakt','impressum','datenschutz','konfigurator','rundgang'].includes(a));
   $$('.segs a, .nav-dd > .nav-dd-head > a, .segs-m a').forEach(x=>x.classList.toggle('on',x.dataset.seg===SEGOF(a,b)));
-  $$('.nav-dd .dd-panel a').forEach(x=>x.classList.toggle('active',x.getAttribute('href')==='/'+(b?a+'/'+b:a)));
+  $$('.nav-dd .dd-panel a').forEach(x=>x.classList.toggle('active',(x.getAttribute('href')||'').replace(/^#/,'')==='/'+(b?a+'/'+b:a)));
   if(typeof injectSubnav==='function')injectSubnav(a,b);
   setMenu(false);
   if(!window.__PRE)init();
@@ -3046,7 +3048,7 @@ ${refStrip(REFS.filter(r=>r.imgs.length).slice(0,6),'Umgesetzte Entwürfe','Vom 
 ${FACTS()}
 ${ctaBlock(true)}${nextB('projekte','Nächster Bereich','Projekte','dop3')}`;
 const PROJ=[['#h40-0','Serielle Sanierung','Holzbau 4.0 · Bestand','h40_3'],['#h40-1','Holzhybridbau','Holzbau 4.0 · Mehrgeschoßig','h40_2'],['#h40-2','Aufstockung &amp; Nachverdichtung','Holzbau 4.0 · Bestand','h40_5'],['#h40-3','Modulbauweise','Holzbau 4.0 · Serie','w_wand'],['haeuser/doppel-reihenhaus','Doppel- &amp; Reihenhäuser','Wohnbau','dop3'],['haeuser/firmengebaeude','Firmen- &amp; Funktionsgebäude','Gewerbe &amp; Kommunen','furkern']];
-P.projekte=()=>`${phero('oposter','<span>Projekte &amp; Holzbau 4.0 · Bauträger, Gemeinden &amp; Gewerbe</span>','Vorfertigung, <em>wirtschaftlich skaliert.</em>','Serielle Sanierung, Holzhybridbau, Aufstockung, Modulbau, Doppelhäuser und Firmengebäude: hohe Terminsicherheit, kurze Bauzeiten und FSC-zertifizierter Holzbau aus unserer Halle in Furkern.',VID.oberndorf)}
+P.projekte=()=>`${phero('oposter','<span>Projekte &amp; Holzbau 4.0 · Bauträger, Gemeinden &amp; Gewerbe</span>','Vorfertigung, <em>wirt&shy;schaftlich skaliert.</em>','Serielle Sanierung, Holzhybridbau, Aufstockung, Modulbau, Doppelhäuser und Firmengebäude: hohe Terminsicherheit, kurze Bauzeiten und FSC-zertifizierter Holzbau aus unserer Halle in Furkern.',VID.oberndorf)}
 <section class="section s-idx"><div class="wrap">
   <div class="idx-head"><div><span class="eyebrow">Sechs Leistungsfelder</span><h2 class="h-l">Wirtschaftlicher Holzbau <em>im Projektmaßstab.</em></h2></div><p class="lead mute b-up">Von der energetischen Bestandssanierung bis zum kompletten Neubaugebiet – kalkulierbar geplant, seriell vorgefertigt und termingenau montiert.</p></div>
   <ul class="idx">${PROJ.map(([h,t,g,k],i)=>`<li><a ${h.startsWith('#')?`href="${h}" data-jump="${h.slice(1)}"`:`href="/${h}"`} data-prev="${k}"><span class="n">0${i+1}</span><span class="t">${t}</span><span class="g">${g}</span><span class="m"><img src="${im(k)}" alt=""></span>${arr}</a></li>`).join('')}</ul>
@@ -3094,10 +3096,24 @@ function injectSubnav(a,b){
   if(ph)ph.insertAdjacentElement('afterend',bar);
   else app.insertAdjacentElement('afterbegin',bar);
 }
+function rewriteLinks(scope){
+  if(LIVE)return;
+  $$('a[href^="/"]',scope||document).forEach(a=>{
+    const h=a.getAttribute('href');
+    if(!h||h.startsWith('//')||/\.[a-z0-9]{2,4}$/i.test(h))return;
+    a.setAttribute('href','#'+h);
+  });
+}
 function closeAllDropdowns(){
-  $$('.nav-dd.open').forEach(dd=>{dd.classList.remove('open');const b=dd.querySelector('.dd-toggle');if(b)b.setAttribute('aria-expanded','false')});
+  $$('.nav-dd').forEach(dd=>{
+    dd.classList.remove('open');
+    dd.classList.add('dd-closing');
+    setTimeout(()=>dd.classList.remove('dd-closing'),320);
+    const b=dd.querySelector('.dd-toggle');if(b)b.setAttribute('aria-expanded','false');
+  });
   if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('.nav-dd'))document.activeElement.blur();
 }
+rewriteLinks(document);
 
 /* ===================== VERSION B: Szenen, Einblendungen, Übergänge ===================== */
 const fineB=matchMedia('(hover:hover) and (pointer:fine)').matches;

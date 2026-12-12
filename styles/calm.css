@@ -210,12 +210,17 @@
 }
 
 @media (hover: hover) {
-  .nav-dd:hover .dd-panel,
-  .nav-dd:focus-within .dd-panel {
+  .nav-dd:not(.dd-closing):hover .dd-panel,
+  .nav-dd:not(.dd-closing):focus-within .dd-panel {
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
   }
+}
+.nav-dd.dd-closing .dd-panel {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
 }
 .nav-dd.open .dd-panel {
   opacity: 1;
@@ -378,7 +383,7 @@
   flex: 1 1 auto;
   display: flex;
   align-items: center;
-  padding: clamp(24px, 4vh, 48px) var(--gutter);
+  padding: clamp(16px, 2.5vh, 30px) var(--gutter);
   box-sizing: border-box;
 }
 
@@ -429,7 +434,7 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 4px;
 }
 .overlay .ov-sublist a {
   display: inline-block !important;
@@ -629,7 +634,12 @@ main.datenschutz .section {
 
 /* Verbesserter Lesbarkeits-Scrim für Unterseiten-Banner (.phero) */
 .phero::after {
-  background: linear-gradient(180deg, rgba(24, 30, 25, .42) 0%, rgba(24, 30, 25, .58) 55%, rgba(24, 30, 25, .86) 100%) !important;
+  background: linear-gradient(180deg, rgba(18, 24, 19, .54) 0%, rgba(18, 24, 19, .68) 52%, rgba(18, 24, 19, .92) 100%) !important;
+}
+.phero h1,
+.phero p,
+.phero .crumb {
+  text-shadow: 0 2px 24px rgba(0, 0, 0, .35);
 }
 
 /* ---------- 6. UI-Abnahme Esterbauer: Keine Leerflächen, keine abgehackten Wörter, volle Nutzfläche ---------- */
@@ -866,4 +876,164 @@ main.datenschutz .section {
 .phero video {
   animation: none !important;
   clip-path: none !important;
+}
+
+/* ---------- 7. End-to-End Kunden-QA Fixes (Mobile & Desktop) ---------- */
+html, body {
+  overflow-x: clip !important;
+}
+.phero,
+.phero .wrap {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+.phero h1 {
+  font-size: clamp(32px, 5.8vw, 90px) !important;
+  overflow-wrap: break-word !important;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  max-width: 100% !important;
+}
+
+/* Kontrast auf hellen Sektionen (z. B. Haustyp-Metriken & Subcopy) */
+.light .feat p,
+.light .mute,
+.light .lead.mute,
+.section.light .feat p,
+.section.light .mute {
+  color: #3b463d !important;
+}
+.light .feat b,
+.section.light .feat b {
+  color: #19211b !important;
+}
+
+/* Keine abgeschnittenen Unterlängen bei Kursiv-Überschriften */
+.cta-sec h2,
+.hrow .t {
+  padding-bottom: 0.08em;
+}
+
+/* Subbar: weicher Ausblend-Verlauf rechts auf Mobile als Scroll-Hinweis */
+.subbar {
+  position: sticky;
+}
+@media (max-width: 820px) {
+  .subbar::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 34px;
+    background: linear-gradient(90deg, rgba(248, 246, 241, 0), #f8f6f1 85%);
+    pointer-events: none;
+  }
+  .subbar-links {
+    padding-right: 28px;
+  }
+}
+
+/* Fotorundgang: dezente Scrollbar & präzisere Grundriss-Marker */
+.pt-rooms {
+  scrollbar-width: thin !important;
+  scrollbar-color: rgba(105, 168, 60, .48) rgba(255, 255, 255, .06) !important;
+}
+.pt-rooms::-webkit-scrollbar {
+  height: 6px;
+}
+.pt-rooms::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, .06);
+  border-radius: 999px;
+}
+.pt-rooms::-webkit-scrollbar-thumb {
+  background: rgba(105, 168, 60, .5);
+  border-radius: 999px;
+}
+.pt-plan i {
+  width: 10px !important;
+  height: 10px !important;
+  box-shadow: 0 0 0 3px rgba(86, 153, 54, .32) !important;
+}
+.pt-hint {
+  white-space: normal !important;
+  line-height: 1.45 !important;
+}
+
+/* 3D-Konfigurator: Mobile HUD sauber entzerrt, keine weiße Scrollbar, saubere Preset-Karten */
+.viewer .views {
+  scrollbar-width: none !important;
+}
+.viewer .views::-webkit-scrollbar {
+  display: none !important;
+}
+@media (max-width: 640px) {
+  .viewer .time {
+    left: 10px !important;
+    top: 10px !important;
+  }
+  .viewer .time button {
+    min-height: 34px !important;
+    padding: 5px 10px !important;
+    font-size: 11.5px !important;
+  }
+  .viewer .compass {
+    top: 10px !important;
+    right: 10px !important;
+    width: 34px !important;
+    height: 34px !important;
+  }
+  .viewer .vtools {
+    top: 52px !important;
+    right: 10px !important;
+  }
+  .viewer .badge {
+    top: auto !important;
+    bottom: 54px !important;
+    left: 10px !important;
+    right: auto !important;
+    font-size: 11px !important;
+    padding: 5px 9px !important;
+  }
+  .viewer .views {
+    max-width: calc(100% - 16px) !important;
+    gap: 4px !important;
+    overflow-x: auto !important;
+  }
+  .viewer .views button {
+    font-size: 11px !important;
+    padding: 6px 8px !important;
+    white-space: nowrap !important;
+    flex: 0 0 auto !important;
+  }
+  .kpre-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  .kpre-row button {
+    padding: 9px 10px !important;
+  }
+  .kpre-row button b {
+    font-size: 12px !important;
+    letter-spacing: .04em !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+  .check .nav2 {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+  }
+  .mbar {
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+    gap: 6px !important;
+  }
+  .mbar a {
+    padding: 10px 8px !important;
+    font-size: 11px !important;
+  }
 }
