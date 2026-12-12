@@ -895,9 +895,12 @@ html, body {
   -webkit-hyphens: auto;
   max-width: 100% !important;
 }
-.phero .crumb {
+.phero .crumb,
+.phero .crumb span {
   flex-wrap: wrap !important;
+  white-space: normal !important;
   max-width: 100%;
+  line-height: 1.45;
 }
 @media (max-width: 820px) {
   .phero .wrap {
@@ -974,14 +977,18 @@ html, body {
   box-shadow: 0 0 0 3px rgba(86, 153, 54, .32) !important;
 }
 .pt-plan .pt-pin {
-  width: 10px !important;
-  height: 10px !important;
+  width: 11px !important;
+  height: 11px !important;
+  margin: -5.5px 0 0 -5.5px !important;
   min-width: 0 !important;
   min-height: 0 !important;
   padding: 0 !important;
   border: 1.5px solid #fff !important;
-  background: rgba(86, 153, 54, .78) !important;
+  background: var(--green) !important;
   box-shadow: 0 1px 4px rgba(0, 0, 0, .35) !important;
+}
+.pt-plan .pt-pin::after {
+  background: transparent !important;
 }
 .pt-hint {
   white-space: normal !important;
