@@ -871,11 +871,12 @@ main.datenschutz .section {
   border-radius: 999px !important;
 }
 
-/* Unterseiten-Hero (.phero): sofort ruhig & vollflächig ohne 1s-Inset-Sprung */
-.phero img,
-.phero video {
+/* Unterseiten-Hero (.phero): sofort ruhig & vollflächig ohne 1s-Inset-Sprung + verlässlicher Fotokontrast */
+.phero > img,
+.phero > video {
   animation: none !important;
   clip-path: none !important;
+  filter: brightness(0.66) contrast(1.05) !important;
 }
 
 /* ---------- 7. End-to-End Kunden-QA Fixes (Mobile & Desktop) ---------- */
@@ -893,6 +894,23 @@ html, body {
   hyphens: auto;
   -webkit-hyphens: auto;
   max-width: 100% !important;
+}
+.phero .crumb {
+  flex-wrap: wrap !important;
+  max-width: 100%;
+}
+@media (max-width: 820px) {
+  .phero .wrap {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .phero h1 {
+    font-size: clamp(28px, 7.6vw, 38px) !important;
+    line-height: 1.06 !important;
+  }
+  .phero p {
+    max-width: 100% !important;
+    font-size: 16px !important;
+  }
 }
 
 /* Kontrast auf hellen Sektionen (z. B. Haustyp-Metriken & Subcopy) */
@@ -954,6 +972,16 @@ html, body {
   width: 10px !important;
   height: 10px !important;
   box-shadow: 0 0 0 3px rgba(86, 153, 54, .32) !important;
+}
+.pt-plan .pt-pin {
+  width: 10px !important;
+  height: 10px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border: 1.5px solid #fff !important;
+  background: rgba(86, 153, 54, .78) !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .35) !important;
 }
 .pt-hint {
   white-space: normal !important;

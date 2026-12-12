@@ -2152,7 +2152,6 @@ function route(){
   app.className=key;
   if(typeof lenis!=='undefined'&&lenis){try{lenis.scrollTo(0,{immediate:true})}catch(e){}}
   window.scrollTo({top:0,left:0,behavior:'instant'});
-  if(typeof rewriteLinks==='function')rewriteLinks(app);
   if(navigated){const h1=app.querySelector('h1');if(h1){h1.tabIndex=-1;h1.focus({preventScroll:true})}}navigated=true;
   $('#mbar').classList.toggle('hide',a==='kontakt');
   $$('#navList a').forEach(x=>x.classList.toggle('active',x.dataset.r===a));
@@ -2160,6 +2159,7 @@ function route(){
   $$('.segs a, .nav-dd > .nav-dd-head > a, .segs-m a').forEach(x=>x.classList.toggle('on',x.dataset.seg===SEGOF(a,b)));
   $$('.nav-dd .dd-panel a').forEach(x=>x.classList.toggle('active',(x.getAttribute('href')||'').replace(/^#/,'')==='/'+(b?a+'/'+b:a)));
   if(typeof injectSubnav==='function')injectSubnav(a,b);
+  if(typeof rewriteLinks==='function')rewriteLinks(app);
   setMenu(false);
   if(!window.__PRE)init();
   setMeta(key,a,b);
