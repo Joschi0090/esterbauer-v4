@@ -367,9 +367,9 @@ P.ablauf=()=>`${phero('furkern','<span>Ihr Weg zum Haus · Ablauf &amp; FAQ</spa
 <section class="section light"><div class="wrap">
   <div class="grid2" style="align-items:end;margin-bottom:36px"><div class="reveal"><span class="eyebrow">Bevor der erste Strich gezeichnet wird</span><h2 class="h-l">Drei Fragen, die wir <em>zuerst klären.</em></h2></div><p class="lead mute reveal">Grundstück, Budget und Kostensicherheit entscheiden über entspanntes Bauen. Deshalb klären wir genau diese drei Punkte ehrlich mit Ihnen, bevor Planungskosten entstehen.</p></div>
   <div class="feat reveal">
-    <div><span class="n">01 · Grundstück</span><b>Erst der Bauplatz, dann der Plan</b><p>Wir prüfen Bebauungsplan, Hanglage, Sonnenausrichtung und Kranzufahrt gemeinsam vor Ort – oder helfen Ihnen vorab beim Budgetrahmen, wenn Sie noch suchen.</p></div>
-    <div><span class="n">02 · Budget &amp; Förderung</span><b>Ehrliche Zahlen von Anfang an</b><p>Haustyp, Wohnfläche, Dachform und Ausbaustufe (außen fertig, belagsfertig oder schlüsselfertig) ergeben schon im Erstgespräch einen realistischen Preisrahmen inkl. Hinweis auf Wohnbauförderung.</p></div>
-    <div><span class="n">03 · Sicherheit</span><b>Ein Partner. Volle Verantwortung.</b><p>Klare Leistungsbeschreibung schwarz auf weiß, trockene Vorfertigung in Furkern und eine direkte Ansprechperson bis zur schlüsselfertigen Übergabe.</p></div>
+    <div><span class="n">01</span><b>Grundstück: Erst der Bauplatz, dann der Plan</b><p>Wir prüfen Bebauungsplan, Hanglage, Sonnenausrichtung und Kranzufahrt gemeinsam vor Ort – oder helfen Ihnen vorab beim Budgetrahmen, wenn Sie noch suchen.</p></div>
+    <div><span class="n">02</span><b>Budget &amp; Förderung: Ehrliche Zahlen von Anfang an</b><p>Haustyp, Wohnfläche, Dachform und Ausbaustufe (außen fertig, belagsfertig oder schlüsselfertig) ergeben schon im Erstgespräch einen realistischen Preisrahmen inkl. Hinweis auf Wohnbauförderung.</p></div>
+    <div><span class="n">03</span><b>Sicherheit: Ein Partner, volle Verantwortung</b><p>Klare Leistungsbeschreibung schwarz auf weiß, trockene Vorfertigung in Furkern und eine direkte Ansprechperson bis zur schlüsselfertigen Übergabe.</p></div>
   </div>
 </div></section>
 <section class="section"><div class="wrap">
