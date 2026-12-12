@@ -2126,7 +2126,7 @@ function initTour(){
 const app=$('#app'),nav=$('#nav');
 let cleanup=[];
 function route(){
-  const h=(LIVE?location.pathname.replace(/^\//,''):location.hash.replace(/^#\/?/,'')).replace(/\/$/,'');const [a,b]=h.split('/');
+  const h=(LIVE?location.pathname.replace(/^\//,''):location.hash.replace(/^#\/?/,'')).replace(/\/$/,'');let [a,b]=h.split('/');
   let html,key=a||'home';
   if(!a)html=P.home();
   else if(a==='privat')html=P.privat();
