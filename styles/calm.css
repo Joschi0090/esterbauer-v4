@@ -1307,6 +1307,8 @@ html, body {
 .section.light h2,
 .section.light h3,
 .section.light b,
+.section.light .feat b,
+.light .feat b,
 .split.light h2,
 .split.light b,
 .section.light .hrow-t .t {
@@ -1372,10 +1374,14 @@ html, body {
 .check .optnote,
 .check .note,
 .check .fld > span,
-.check .cfgline,
 .check .back,
 .check .qskip {
-  color: rgba(242, 239, 232, .74) !important;
+  color: rgba(242, 239, 232, .76) !important;
+}
+.check .cfgline {
+  background: #232a24 !important;
+  border: 1px solid rgba(242, 239, 232, .16) !important;
+  color: rgba(242, 239, 232, .86) !important;
 }
 .check input[type="text"],
 .check input[type="email"],
@@ -1803,14 +1809,16 @@ html, body {
   transform: translateY(-3px);
 }
 .tool-media {
+  width: 100% !important;
+  min-height: 220px;
   aspect-ratio: 16 / 10;
   overflow: hidden;
   background: #141915;
 }
 .tool-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
   display: block;
 }
 .tool-body {
@@ -1819,6 +1827,10 @@ html, body {
   flex-direction: column;
   gap: 8px;
   flex: 1;
+}
+.tool-body .eyebrow {
+  color: rgba(242, 239, 232, .82) !important;
+  margin-bottom: 4px !important;
 }
 .tool-body h3 {
   font-family: "Instrument Serif", Georgia, serif;
@@ -1844,6 +1856,11 @@ html, body {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+}
+.tool-go svg {
+  width: 16px !important;
+  height: 16px !important;
+  flex: 0 0 16px !important;
 }
 
 .yrs-grid {
